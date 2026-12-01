@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>VIDBOX — Personal Video Library</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--line:#26344a;--text:#f4f7ff;--muted:#91a0b8;--accent:#7c5cff;--accent2:#25c7b7;--danger:#ff647c;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#28205b55,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{display:flex;min-height:100vh}.sidebar{width:245px;padding:26px 17px;border-right:1px solid var(--line);background:#0b1120eF;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:850;font-size:21px;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#24c6bd);display:grid;place-items:center;box-shadow:0 8px 25px #765cff55}.logo svg{width:19px}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:12px;text-align:left;background:transparent;color:var(--muted);transition:.22s}.nav button:hover,.nav button.active{background:#7c5cff20;color:white}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.nav .ico{width:20px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;padding:12px}.main{margin-left:245px;width:calc(100% - 245px);padding:25px clamp(18px,4vw,52px) 70px}.topbar{display:flex;align-items:center;gap:14px;margin-bottom:32px}.mobile-brand{display:none}.search{position:relative;max-width:560px;flex:1}.search input{width:100%;padding:13px 16px 13px 44px;border-radius:14px;border:1px solid var(--line);background:#111a2a;color:white;outline:none;transition:.2s}.search input:focus,.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7c5cff22}.search span{position:absolute;left:15px;top:11px;color:var(--muted);font-size:19px}.top-actions{margin-left:auto;display:flex;gap:9px}.btn{padding:11px 16px;border-radius:12px;background:#202c41;border:1px solid #33435d;transition:transform .18s,background .18s,box-shadow .18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650}.btn:hover{transform:translateY(-2px);background:#2b3952}.btn:active{transform:scale(.97)}.btn.primary{background:linear-gradient(135deg,var(--accent),#5d45d7);border-color:transparent;box-shadow:0 8px 22px #765cff35}.btn.primary:hover{box-shadow:0 10px 28px #765cff66}.btn.ghost{background:transparent}.btn.danger{color:#ff9aaa;background:#ff647c12;border-color:#ff647c35}.iconbtn{width:42px;height:42px;padding:0;border-radius:12px;background:#182338;border:1px solid var(--line);font-size:18px}.page{display:none;animation:fade .28s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.eyebrow{color:#a99aff;text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800}.hero{padding:32px;border:1px solid #4d3a94;background:linear-gradient(115deg,#211b45,#142c3d 90%);border-radius:24px;position:relative;overflow:hidden;margin-bottom:32px}.hero:after{content:"▶";position:absolute;right:7%;top:4%;font-size:150px;color:#ffffff0b;transform:rotate(-12deg)}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}.hero p{color:#c0c8dc;max-width:520px;margin:0 0 20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:19px}.video-card{min-width:0;cursor:pointer;transition:transform .22s}.video-card:hover{transform:translateY(-4px)}.thumb{aspect-ratio:16/9;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#202b40,#382d6c);position:relative;border:1px solid #ffffff12}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb .placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;color:#ffffff8a}.duration{position:absolute;bottom:8px;right:8px;background:#05070bd9;padding:3px 7px;border-radius:6px;font-size:11px}.card-meta{display:flex;gap:10px;padding:11px 2px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#25c7b7);display:grid;place-items:center;font-weight:800;flex:none}.card-info{min-width:0;flex:1}.card-info strong{display:block;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card-info small{color:var(--muted);display:block;margin-top:5px}.empty{border:1px dashed #3a4961;border-radius:18px;padding:42px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:40px;margin-bottom:8px}.empty h3{color:white;margin:6px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 22px}.pill{border:1px solid var(--line);background:#111a2a;color:var(--muted);padding:8px 13px;border-radius:99px}.pill.active{color:white;border-color:#7c5cff;background:#7c5cff20}.modal{position:fixed;inset:0;background:#02040bc9;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}.modal.show{display:flex;animation:fade .2s}.dialog{width:min(650px,100%);max-height:92vh;overflow:auto;background:#101a2b;border:1px solid #33425b;border-radius:22px;padding:23px;box-shadow:0 25px 90px #0009}.dialog-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.dialog-head h2{margin:0;font-size:21px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;color:#c4cee0;font-weight:650}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #34435b;border-radius:12px;background:#0b1322;color:white;outline:none}.field textarea{min-height:90px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checkline{display:flex;gap:9px;align-items:flex-start;color:#bdc8da;font-size:13px;margin:14px 0}.checkline input{margin-top:4px;accent-color:var(--accent)}.progress{height:7px;background:#26334a;border-radius:20px;overflow:hidden;margin:15px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}.player-wrap{width:min(950px,100%);background:#101a2b;border:1px solid #34435b;border-radius:22px;overflow:hidden}.player-top{display:flex;justify-content:space-between;align-items:center;padding:15px 18px}.player-wrap video{display:block;width:100%;max-height:65vh;background:#000}.player-wrap iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}.player-bottom{padding:17px 20px}.player-bottom h2{margin:0 0 6px}.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e9f0ff;color:#111827;padding:11px 17px;border-radius:12px;z-index:50;box-shadow:0 10px 35px #0007;transition:.25s;font-weight:650;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.spinner{width:17px;height:17px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.settings-card{background:#111a2a;border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0}.settings-card h3{margin:0 0 6px}.lock-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(700px 400px at 50% 0%,#30245f,#090d18 70%);display:none;align-items:center;justify-content:center;padding:20px}.lock-box{width:min(390px,100%);background:#111a2a;border:1px solid #394765;border-radius:24px;padding:28px;text-align:center;box-shadow:0 25px 90px #0009}.lock-box .logo{margin:0 auto 15px}.lock-box input{width:100%;padding:14px;border-radius:12px;border:1px solid #394765;background:#0b1322;color:white;text-align:center;font-size:22px;letter-spacing:8px;margin:14px 0;outline:none}.sub-badge{font-size:10px;padding:3px 7px;border-radius:5px;background:#25c7b722;color:#6ce5d8;margin-left:5px}.mobile-nav{display:none}
+@media(max-width:800px){.sidebar{width:76px;padding:20px 9px;align-items:center}.brand{padding:0}.brand span:last-child,.nav button .navtext,.side-bottom{display:none}.nav{width:100%}.nav button{justify-content:center;padding:13px 5px}.nav .ico{font-size:20px}.main{margin-left:76px;width:calc(100% - 76px);padding:19px 18px 45px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:800}.topbar{flex-wrap:wrap}.search{order:3;flex-basis:100%;max-width:none}.top-actions{margin-left:auto}.hero{padding:25px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px}}
+@media(max-width:520px){.sidebar{display:none}.main{margin:0;width:100%;padding:15px 14px 90px}.topbar{gap:10px;margin-bottom:22px}.mobile-brand{font-size:17px}.mobile-brand .logo{width:32px;height:32px}.top-actions .btn{padding:9px 11px;font-size:13px}.hero{padding:22px;border-radius:19px}.hero h1{font-size:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card-meta{gap:7px}.avatar{width:29px;height:29px}.card-info strong{font-size:12px}.card-info small{font-size:11px}.thumb{border-radius:12px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b1120f5;border-top:1px solid var(--line);justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.mobile-nav{overflow-x:auto}.mobile-nav button{flex:1;min-width:55px;background:none;color:var(--muted);display:grid;justify-items:center;gap:2px;font-size:10px;padding:4px 10px}.mobile-nav button.active{color:#b4a7ff}.mobile-nav b{font-size:19px;font-weight:500}.rowfields{grid-template-columns:1fr}.dialog{padding:18px}.hero:after{right:-2%;font-size:110px}}
+
+.recommend-strip{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin}
+.recommend-strip .video-card{flex:0 0 clamp(210px,28vw,270px);scroll-snap-align:start}
+.playlist-card{grid-column:1/-1}
+.playlist-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.playlist-heading .toolbar{margin:8px 0}
+.playlist-items{display:grid;gap:8px;margin-top:10px}
+.playlist-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#0c1422;border:1px solid #25334a;min-width:0}
+.playlist-item img{width:68px;height:42px;object-fit:cover;border-radius:7px;background:#202b40;flex:none}
+.playlist-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.playlist-item .btn{padding:7px 10px;font-size:12px}
+@media(max-width:520px){.recommend-strip .video-card{flex-basis:72vw}.playlist-item{gap:7px}.playlist-item img{width:58px;height:38px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">▶</div><span>VIDBOX</span></div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtext">Beranda</span></button>
+  <button data-page="library"><span class="ico">▤</span><span class="navtext">Koleksi video</span></button>
+  <button data-page="favorites"><span class="ico">♡</span><span class="navtext">Favorit</span></button>
+  <button data-page="history"><span class="ico">◷</span><span class="navtext">Riwayat</span></button>
+  <button data-page="playlists"><span class="ico">☷</span><span class="navtext">Playlist</span></button><button data-page="folders"><span class="ico">▣</span><span class="navtext">Folder</span></button><button data-page="backup"><span class="ico">⇅</span><span class="navtext">Backup & Import</span></button>
+  <button data-page="settings"><span class="ico">⚙</span><span class="navtext">Pengaturan</span></button>
+ </nav>
+ <div class="side-bottom">VIDBOX • Personal library<br>Data tersimpan di perangkat ini</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="mobile-brand"><div class="logo">▶</div> VIDBOX</div>
+  <div class="search"><span>⌕</span><input id="search" placeholder="Cari judul video..." autocomplete="off"></div>
+  <div class="top-actions"><button class="btn primary" id="addTop">＋ Tambah video</button></div>
+ </header>
+ <section class="page active" id="page-home">
+  <div class="hero"><div class="eyebrow">Your personal video space</div><h1>Semua video,<br>di satu tempat.</h1><p>Simpan tautan video, kelola koleksi, dan nikmati video yang sudah tersimpan bahkan saat offline.</p><button class="btn primary" id="heroAdd">＋ Tambahkan video</button></div>
+  <div class="section-head"><h2>Rekomendasi untuk kamu</h2><span class="muted">Geser ↔</span></div><div class="recommend-strip" id="recommendGrid"></div><div class="section-head"><h2>Lanjutkan menonton</h2><button class="btn ghost" data-goto="history">Lihat semua →</button></div><div class="grid" id="recentGrid"></div>
+  <div class="section-head"><h2>Baru ditambahkan</h2><button class="btn ghost" data-goto="library">Lihat koleksi →</button></div><div class="grid" id="homeGrid"></div>
+ </section>
+ <section class="page" id="page-library"><div class="eyebrow">My collection</div><h1>Koleksi video</h1><p class="muted">Semua video dan tautan yang kamu simpan.</p><div class="toolbar"><button class="pill active" data-filter="all">Semua</button><button class="pill" data-filter="offline">Tersimpan offline</button><button class="pill" data-filter="online">Link / Embed</button></div><div class="grid" id="libraryGrid"></div></section>
+ <section class="page" id="page-favorites"><div class="eyebrow">Saved for later</div><h1>Favorit</h1><p class="muted">Video pilihanmu.</p><div class="grid" id="favoriteGrid"></div></section>
+ <section class="page" id="page-history"><div class="eyebrow">Watch activity</div><h1>Riwayat tontonan</h1><p class="muted">Video yang terakhir kamu buka.</p><div class="grid" id="historyGrid"></div></section>
+ <section class="page" id="page-playlists"><div class="eyebrow">Watch your way</div><h1>Playlist & antrean</h1><p class="muted">Susun video ke dalam playlist dan putar berurutan.</p><div class="toolbar"><button class="btn primary" id="newPlaylist">＋ Buat playlist</button><button class="btn" id="showQueue">Lihat antrean</button></div><div id="playlistList" class="grid"></div><div class="section-head"><h2>Antrean pemutaran</h2><button class="btn ghost" id="clearQueue">Kosongkan</button></div><div id="queueList"></div></section>
+ <section class="page" id="page-folders"><div class="eyebrow">Organize library</div><h1>Pengelola folder</h1><p class="muted">Kelompokkan koleksi video berdasarkan folder.</p><div class="toolbar"><button class="btn primary" id="newFolder">＋ Buat folder</button><button class="pill active" data-folder-filter="all">Semua video</button></div><div id="folderList" class="toolbar"></div><div class="grid" id="folderGrid"></div></section>
+ <section class="page" id="page-backup"><div class="eyebrow">Keep your videos safe</div><h1>Backup & Import</h1><p class="muted">Pindahkan koleksi ke perangkat lain atau pulihkan cadangan.</p>
+  <div class="settings-card"><h3>⇧ Export cadangan</h3><p class="muted">Gabungkan metadata, thumbnail, dan video offline ke satu file backup VIDBOX (.vbox).</p><div class="field"><label>Password enkripsi backup</label><input id="backupPassword" type="password" placeholder="Minimal 8 karakter"></div><button class="btn primary" id="exportBtn">Export backup terenkripsi</button></div>
+  <div class="settings-card"><h3>⇩ Import cadangan</h3><p class="muted">Pilih file .vbox untuk mengembalikan video ke koleksi ini.</p><input type="file" id="backupFile" accept=".vbox,.json,application/json" hidden><div class="field"><label>Password backup (jika terenkripsi)</label><input id="restorePassword" type="password" placeholder="Masukkan password backup"></div><button class="btn" id="importBtn">Pilih file backup</button></div>
+  <div class="settings-card"><h3>▶ Export video satuan</h3><p class="muted">Buka koleksi, lalu gunakan tombol Export MP4 pada video yang tersimpan offline. Jika sumbernya bukan MP4, file diekspor dalam format aslinya.</p></div>
+  <div class="settings-card"><h3>Informasi penyimpanan</h3><div id="storageInfo" class="muted">Memeriksa penyimpanan...</div></div>
+ </section>
+ <section class="page" id="page-settings"><div class="eyebrow">Customize your app</div><h1>Pengaturan</h1>
+  <div class="settings-card"><h3>Efek suara tombol</h3><p class="muted">Suara klik ringan saat menekan tombol.</p><label class="checkline"><input type="checkbox" id="soundToggle" checked> Aktifkan suara klik</label></div>
+  <div class="settings-card"><h3>Keamanan aplikasi</h3><p class="muted">Lindungi VIDBOX dengan PIN lokal pada browser ini.</p><button class="btn" id="pinSetup">Atur / ganti PIN</button> <button class="btn" id="lockNow">Kunci sekarang</button></div><div class="settings-card"><h3>Pengelolaan data</h3><p class="muted">Data VIDBOX disimpan lokal di browser ini menggunakan IndexedDB.</p><button class="btn danger" id="clearBtn">Hapus semua data aplikasi</button></div>
+  <div class="settings-card"><h3>Tentang VIDBOX</h3><p class="muted">Perpustakaan video pribadi. Tidak membutuhkan akun atau server backend.</p></div>
+ </section>
+</main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home"><b>⌂</b>Beranda</button><button data-page="library"><b>▤</b>Koleksi</button><button data-page="favorites"><b>♡</b>Favorit</button><button data-page="playlists"><b>☷</b>Playlist</button><button data-page="folders"><b>▣</b>Folder</button><button data-page="backup"><b>⇅</b>Backup</button><button data-page="settings"><b>⚙</b>Setelan</button></nav>
+<div class="modal" id="addModal"><div class="dialog">
+ <div class="dialog-head"><h2>＋ Tambahkan video</h2><button class="iconbtn" data-close="addModal">×</button></div>
+ <p class="muted">Masukkan link video langsung atau kode embed. Video langsung dapat dicoba disimpan offline jika server mengizinkan.</p>
+ <div class="field"><label>Judul video</label><input id="vTitle" placeholder="Contoh: Video favoritku"></div>
+ <div class="field"><label>Link video / kode embed</label><textarea id="vSource" placeholder="Tempel URL video atau kode iframe embed di sini"></textarea><span class="hint">Didukung: URL MP4/WebM langsung, atau iframe YouTube/Vimeo dan layanan embed lainnya.</span></div>
+ <div class="field"><label>Folder (opsional)</label><input id="vFolder" placeholder="Contoh: Film, Tutorial, Musik"></div><div class="field"><label>Link thumbnail (opsional)</label><input id="vThumb" placeholder="https://.../thumbnail.jpg"><span class="hint">Jika kosong, VIDBOX akan mencoba membuat thumbnail otomatis dari video.</span></div><div class="field"><label>Subtitle (opsional .srt atau .vtt)</label><input id="vSubtitle" type="file" accept=".srt,.vtt,text/vtt,application/x-subrip"><span class="hint">Subtitle akan disimpan bersama video dan ikut masuk ke backup.</span></div>
+ <label class="checkline"><input type="checkbox" id="saveOffline"> Simpan file video untuk diputar offline (hanya URL file langsung yang mengizinkan CORS)</label>
+ <p class="hint">Versi ini menyimpan file video dalam kualitas asli. Kompresi/transcoding otomatis belum diaktifkan agar file tidak rusak atau kehilangan audio.</p>
+ <div class="progress" id="addProgress" style="display:none"><i id="progressBar"></i></div><div id="addStatus" class="hint"></div>
+ <div style="display:flex;justify-content:flex-end;gap:9px;margin-top:18px"><button class="btn ghost" data-close="addModal">Batal</button><button class="btn primary" id="saveVideoBtn">Simpan video</button></div>
+</div></div>
+<div class="modal" id="playerModal"><div class="player-wrap"><div class="player-top"><span class="muted">VIDBOX PLAYER</span><button class="iconbtn" data-close="playerModal">×</button></div><div id="playerStage"></div><div class="player-bottom"><h2 id="playerTitle"></h2><div class="muted" id="playerDescription"></div><div class="player-actions" id="playerActions"></div></div></div></div>
+<div class="toast" id="toast"></div><div class="lock-screen" id="lockScreen"><div class="lock-box"><div class="logo">▶</div><h2>VIDBOX terkunci</h2><p class="muted">Masukkan PIN untuk membuka koleksi video.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off"><button class="btn primary" id="unlockBtn" style="width:100%">Buka aplikasi</button><p class="hint" id="unlockError"></p></div></div>
+<script>
+(()=> {
+'use strict';
+const DB='vidbox_db', STORE='videos'; let db, videos=[], activeFilter='all', currentVideo=null, sound=true, queue=JSON.parse(localStorage.getItem('vidbox_queue')||'[]'), queueIndex=Number(localStorage.getItem('vidbox_queue_index')||0), activeFolder='all';let playlists=JSON.parse(localStorage.getItem('vidbox_playlists')||'[]');
+const $=id=>document.getElementById(id);
+function beep(){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(420,c.currentTime+.045);g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.065);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.07);o.onended=()=>c.close()}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))beep()});
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:'id'});s.createIndex('created','created')}};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function all(){return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function put(v){return new Promise((res,rej)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(v);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function del(id){return new Promise((res,rej)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function uid(){return 'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function safeURL(raw){try{const u=new URL(raw);return ['http:','https:','blob:'].includes(u.protocol)?u.href:null}catch{return null}}
+function parseSource(raw){
+ let input=raw.trim(),embed=false;
+ if(/<iframe/i.test(input)){
+   const m=input.match(/src\s*=\s*["']([^"']+)["']/i);
+   if(!m)throw Error('Kode iframe tidak memiliki atribut src.');
+   input=m[1];embed=true;
+ }
+ let url=safeURL(input);
+ if(!url)throw Error('Link tidak valid. Gunakan URL http atau https.');
+ let u=new URL(url),host=u.hostname.toLowerCase(),path=u.pathname;
+ const isYT=/(^|\.)youtube\.com$|(^|\.)youtube-nocookie\.com$|(^|\.)youtu\.be$/.test(host);
+ const isTT=/(^|\.)tiktok\.com$|(^|\.)vm\.tiktok\.com$|(^|\.)vt\.tiktok\.com$/.test(host);
+ if(isYT){
+   let id='';
+   if(host==='youtu.be') id=path.split('/').filter(Boolean)[0]||'';
+   else if(path.startsWith('/embed/')) id=path.split('/')[2]||'';
+   else if(path.startsWith('/shorts/')) id=path.split('/')[2]||'';
+   else if(path.startsWith('/live/')) id=path.split('/')[2]||'';
+   else if(path.startsWith('/v/')) id=path.split('/')[2]||'';
+   else id=u.searchParams.get('v')||'';
+   const list=u.searchParams.get('list');
+   if(id && /^[A-Za-z0-9_-]{11}$/.test(id)){
+     const params=new URLSearchParams({playsinline:'1',rel:'0',enablejsapi:'1',cc_load_policy:'1',cc_lang_pref:'id'});
+     const t=u.searchParams.get('t')||u.searchParams.get('start');
+     if(t){const sec=/^\d+$/.test(t)?t:(t.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/)||[]).slice(1).reduce((n,x,i)=>n+(Number(x||0)*[3600,60,1][i]),0);if(sec)params.set('start',sec)}
+     return {url:'https://www.youtube.com/embed/'+id+'?'+params.toString(),embed:true,thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};
+   }
+   if(list && !id)return {url:'https://www.youtube.com/embed?listType=playlist&list='+encodeURIComponent(list),embed:true};
+   if(path.startsWith('/embed/'))return {url:'https://www.youtube.com'+path+u.search,embed:true};
+   throw Error('Link YouTube tidak dikenali. Gunakan link youtube.com/watch?v=..., youtu.be/..., atau youtube.com/shorts/...');
+ }
+ if(isTT){
+   const existing=path.match(/\/player\/v1\/(\d+)/)||path.match(/\/embed\/v2\/(\d+)/);
+   const id=existing?.[1]||path.match(/\/video\/(\d+)/)?.[1];
+   if(!id){
+     if(host==='vm.tiktok.com'||host==='vt.tiktok.com')throw Error('Link pendek TikTok belum bisa dibaca. Buka TikTok > Bagikan > Salin tautan video penuh, lalu tempel link yang berisi @akun/video/ID.');
+     throw Error('ID video TikTok tidak ditemukan. Gunakan link penuh tiktok.com/@akun/video/ID atau kode embed resmi.');
+   }
+   return {url:'https://www.tiktok.com/player/v1/'+id+'?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&description=1&music_info=1',embed:true};
+ }
+ if(/vimeo\.com$/.test(host)){
+   const id=path.match(/\/(?:video\/)?(\d+)/)?.[1];
+   if(id)return {url:'https://player.vimeo.com/video/'+id,embed:true};
+ }
+ if(/dailymotion\.com$/.test(host)){
+   const id=path.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/)?.[1];
+   if(id)return {url:'https://www.dailymotion.com/embed/video/'+id,embed:true};
+ }
+ return {url,embed};
+}
+
+function extractPlatformInfo(raw){
+ let u;try{u=new URL(raw)}catch{return {}}
+ const host=u.hostname.toLowerCase();let id='';
+ if(host.includes('youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';
+ if(host.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed|live)\/([^/?]+)/)?.[1]||'';
+ if(id&&/^[\w-]{11}$/.test(id))return {thumb:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',oembed:'https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json'};
+ const tt=u.pathname.match(/\/video\/(\d+)/)||u.pathname.match(/\/player\/v1\/(\d+)/);if(host.includes('tiktok.com')&&tt)return {oembed:'https://www.tiktok.com/oembed?url='+encodeURIComponent('https://www.tiktok.com/@_/video/'+tt[1])};
+ return {};
+}
+async function fetchAutoMetadata(raw){const info=extractPlatformInfo(raw);let result={...info};if(info.oembed){try{const r=await fetch(info.oembed);if(r.ok){const j=await r.json();if(j.title)result.title=j.title;if(j.thumbnail_url)result.thumb=j.thumbnail_url}}catch{}}return result}
+function savePlaylists(){localStorage.setItem('vidbox_playlists',JSON.stringify(playlists))}
+function folderNames(){return [...new Set(videos.map(v=>(v.folder||'').trim()).filter(Boolean))].sort()}
+function persistQueue(){localStorage.setItem('vidbox_queue',JSON.stringify(queue));localStorage.setItem('vidbox_queue_index',String(queueIndex))}
+function renderPlaylists(){
+ const host=$('playlistList');if(!host)return;host.innerHTML='';
+ if(!playlists.length)host.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="big">☷</div><h3>Belum ada playlist</h3>Buat playlist, lalu tambahkan video dari menu pemutar.</div>';
+ playlists.forEach(pl=>{
+  const box=document.createElement('div');box.className='settings-card playlist-card';
+  const ids=(pl.ids||[]), available=ids.map(id=>videos.find(v=>v.id===id)).filter(Boolean);
+  const head=document.createElement('div');head.className='playlist-heading';
+  const info=document.createElement('div');info.innerHTML='<h3></h3><p class="muted"></p>';info.querySelector('h3').textContent=pl.name;info.querySelector('p').textContent=available.length+' video dalam playlist';
+  const controls=document.createElement('div');controls.className='toolbar';
+  const playBtn=document.createElement('button');playBtn.className='btn primary';playBtn.textContent='▶ Putar playlist';
+  playBtn.onclick=()=>{queue=available.map(v=>v.id);queueIndex=0;persistQueue();renderPlaylists();if(queue.length)play(queue[0]);else toast('Playlist ini belum memiliki video.')};
+  const delBtn=document.createElement('button');delBtn.className='btn danger';delBtn.textContent='Hapus playlist';
+  delBtn.onclick=()=>{if(confirm('Hapus playlist '+pl.name+'?')){playlists=playlists.filter(x=>x.id!==pl.id);savePlaylists();renderPlaylists()}};
+  controls.append(playBtn,delBtn);head.append(info,controls);box.append(head);
+  const items=document.createElement('div');items.className='playlist-items';
+  if(!available.length){items.innerHTML='<p class="muted">Playlist ini masih kosong.</p>'}
+  available.forEach((v,i)=>{
+   const row=document.createElement('div');row.className='playlist-item';
+   const thumb=document.createElement('img');thumb.src=v.thumb||'';thumb.alt='';thumb.onerror=()=>thumb.style.display='none';
+   const title=document.createElement('span');title.textContent=(i+1)+'. '+v.title;
+   const playOne=document.createElement('button');playOne.className='btn';playOne.textContent='Putar';playOne.onclick=()=>{queue=available.map(x=>x.id);queueIndex=i;persistQueue();play(v.id)};
+   const remove=document.createElement('button');remove.className='btn danger';remove.textContent='×';remove.title='Hapus dari playlist';remove.onclick=()=>{pl.ids=pl.ids.filter(x=>x!==v.id);savePlaylists();renderPlaylists()};
+   row.append(thumb,title,playOne,remove);items.append(row);
+  });
+  box.append(items);host.append(box);
+ });
+ const q=$('queueList');q.innerHTML='';
+ if(!queue.length){q.innerHTML='<p class="muted">Antrean masih kosong. Putar video untuk mulai mengisi antrean otomatis.</p>';return}
+ queue.forEach((id,i)=>{
+  const v=videos.find(x=>x.id===id);if(!v)return;
+  const row=document.createElement('div');row.className='settings-card';row.style.padding='12px 15px';
+  row.innerHTML='<div style="display:flex;align-items:center;gap:12px"><b></b><span style="flex:1"></span><span class="muted"></span><button class="btn danger">×</button></div>';
+  row.querySelector('b').textContent=(i+1)+'.';row.querySelector('span').textContent=v.title;
+  row.querySelectorAll('span')[1].textContent=i===queueIndex?'Sedang diputar':(i<queueIndex?'Selesai':'Menunggu');
+  row.querySelector('button').onclick=()=>{queue.splice(i,1);if(i<queueIndex)queueIndex--;persistQueue();renderPlaylists()};
+  q.append(row);
+ });
+}
+function renderFolders(){
+ const names=folderNames(),host=$('folderList');if(!host)return;host.innerHTML='';
+ const allBtn=document.createElement('button');allBtn.className='pill'+(activeFolder==='all'?' active':'');allBtn.textContent='Semua';allBtn.onclick=()=>{activeFolder='all';renderFolders()};host.append(allBtn);
+ names.forEach(name=>{const b=document.createElement('button');b.className='pill'+(activeFolder===name?' active':'');b.textContent=name;b.onclick=()=>{activeFolder=name;renderFolders()};host.append(b)});
+ const list=activeFolder==='all'?videos:videos.filter(v=>(v.folder||'')===activeFolder);fillGrid('folderGrid',list,'Belum ada video di folder ini.');
+}
+async function encryptBackup(text,password){
+ const enc=new TextEncoder(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(text));
+ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+ return {format:'VIDBOX_ENCRYPTED',version:1,kdf:'PBKDF2-SHA256',iterations:250000,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(cipher)};
+}
+async function decryptBackup(pack,password){
+ const dec=new TextDecoder(),enc=new TextEncoder(),from=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+ const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:from(pack.salt),iterations:pack.iterations||250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:from(pack.iv)},key,from(pack.data));return dec.decode(plain);
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+function stopPlayback(){
+ const stage=$('playerStage');
+ if(!stage)return;
+ stage.querySelectorAll('video,audio').forEach(media=>{
+  try{media.pause();media.removeAttribute('src');media.querySelectorAll('source,track').forEach(x=>x.remove());media.load()}catch(e){}
+ });
+ stage.querySelectorAll('iframe').forEach(frame=>{try{frame.src='about:blank';frame.remove()}catch(e){}});
+ stage.innerHTML='';
+}
+function modal(id,on=true){
+ if(id==='playerModal'&&!on)stopPlayback();
+ $(id).classList.toggle('show',on)
+}
+function page(name){stopPlayback();modal('playerModal',false);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='backup')storageInfo();render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>page(b.dataset.goto));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
+$('addTop').onclick=$('heroAdd').onclick=()=>{['vTitle','vSource','vThumb','addStatus'].forEach(id=>$(id).value='');$('vSubtitle').value='';$('vFolder').value='';$('saveOffline').checked=false;$('addProgress').style.display='none';$('progressBar').style.width='0';modal('addModal')};
+function card(v){const el=document.createElement('article');el.className='video-card';el.innerHTML=`<div class="thumb">${v.thumb?`<img loading="lazy" src="${v.thumb}" alt="">`:'<div class="placeholder">▶</div>'}<span class="duration">${v.blob?'OFFLINE':'LINK'}</span></div><div class="card-meta"><div class="avatar">▶</div><div class="card-info"><strong></strong><small></small></div></div>`;el.querySelector('strong').textContent=v.title||'Video tanpa judul';el.querySelector('small').textContent=(v.blob?'Tersimpan di perangkat':'Video online')+' · '+new Date(v.created).toLocaleDateString('id-ID');el.onclick=()=>play(v.id);return el}
+function fillGrid(id,list,emptyText='Belum ada video di sini.'){const g=$(id);g.innerHTML='';if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">▧</div><h3>Belum ada video</h3>${emptyText}</div>`;return}list.forEach(v=>g.append(card(v)))}
+function render(){const q=$('search').value.toLowerCase();const match=videos.filter(v=>(v.title||'').toLowerCase().includes(q));const rec=[...match].sort((a,b)=>(b.favorite-a.favorite)||(b.lastPlayed-a.lastPlayed)||(b.created-a.created)).slice(0,12);fillGrid('recommendGrid',rec,'Tambahkan beberapa video agar rekomendasi muncul.');fillGrid('homeGrid',[...match].sort((a,b)=>b.created-a.created).slice(0,8));const hist=match.filter(v=>v.lastPlayed).sort((a,b)=>b.lastPlayed-a.lastPlayed);fillGrid('recentGrid',hist.slice(0,4),'Video yang kamu putar akan muncul di sini.');let lib=match;if(activeFilter==='offline')lib=lib.filter(v=>v.blob);if(activeFilter==='online')lib=lib.filter(v=>!v.blob);fillGrid('libraryGrid',lib);fillGrid('favoriteGrid',match.filter(v=>v.favorite));fillGrid('historyGrid',hist);renderPlaylists();renderFolders()}
+$('search').addEventListener('input',render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+async function fetchBlob(url){const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('Server menolak permintaan ('+response.status+').');const len=Number(response.headers.get('content-length')||0);if(len>0&&len>800*1024*1024)throw Error('File terlalu besar untuk batas aman aplikasi (800 MB).');return await response.blob()}
+function setProgress(p,msg){$('addProgress').style.display='block';$('progressBar').style.width=p+'%';$('addStatus').textContent=msg}
+
+async function makeThumbnail(blob){return new Promise((resolve)=>{const u=URL.createObjectURL(blob),v=document.createElement('video');v.muted=true;v.preload='metadata';v.src=u;let done=false;const finish=x=>{if(done)return;done=true;URL.revokeObjectURL(u);resolve(x)};v.onloadeddata=()=>{try{v.currentTime=Math.min(1,Math.max(0,(v.duration||1)*.12))}catch{finish(null)}};v.onseeked=()=>{try{const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*(v.videoHeight/v.videoWidth||9/16));c.getContext('2d').drawImage(v,0,0,c.width,c.height);finish(c.toDataURL('image/jpeg',.78))}catch{finish(null)}};v.onerror=()=>finish(null);setTimeout(()=>finish(null),9000)})}
+function parseSrt(text){return text.replace(/\r/g,'').split(/\n\s*\n/).map(block=>{const lines=block.trim().split('\n');const ti=lines.findIndex(x=>x.includes('-->'));if(ti<0)return '';const time=lines[ti].replace(/,/g,'.');return time+'\n'+lines.slice(ti+1).join('\n')}).filter(Boolean).join('\n\n')}
+async function compressBalanced(blob,onProgress){if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error('Kompresi tidak didukung browser ini.');const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw Error('Codec video tidak tersedia.');return new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),video=document.createElement('video');video.muted=true;video.playsInline=true;video.src=url;video.onloadedmetadata=async()=>{try{const scale=Math.min(1,1280/video.videoWidth,720/video.videoHeight),canvas=document.createElement('canvas');canvas.width=Math.max(2,Math.floor(video.videoWidth*scale/2)*2);canvas.height=Math.max(2,Math.floor(video.videoHeight*scale/2)*2);const ctx=canvas.getContext('2d');const draw=()=>{if(video.ended||video.paused)return;ctx.drawImage(video,0,0,canvas.width,canvas.height);requestAnimationFrame(draw)};const stream=canvas.captureStream(24);let audioStream;try{audioStream=video.captureStream?.();audioStream?.getAudioTracks().forEach(t=>stream.addTrack(t))}catch{}const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:1500000,audioBitsPerSecond:96000});const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onerror=()=>{cleanup();reject(Error('Proses kompresi gagal.'))};recorder.onstop=()=>{const out=new Blob(chunks,{type:recorder.mimeType||mime});cleanup();resolve(out)};function cleanup(){URL.revokeObjectURL(url);stream.getTracks().forEach(t=>t.stop());audioStream?.getTracks().forEach(t=>t.stop())}recorder.start(500);video.play();draw();const timer=setInterval(()=>{onProgress(Math.min(95,Math.round(video.currentTime/(video.duration||1)*100))+'%');if(video.ended){clearInterval(timer);recorder.stop()}},400);video.onended=()=>{clearInterval(timer);if(recorder.state!=='inactive')recorder.stop()};video.onerror=()=>{clearInterval(timer);if(recorder.state!=='inactive')recorder.stop()}}catch(e){URL.revokeObjectURL(url);reject(e)}};video.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Video tidak dapat dibaca untuk kompresi.'))}})}
+$('saveVideoBtn').onclick=async()=>{const raw=$('vSource').value.trim(),thumbRaw=$('vThumb').value.trim();let title=$('vTitle').value.trim();const folder=$('vFolder').value.trim();if(!raw){toast('Masukkan link atau kode embed terlebih dahulu.');return}let source;try{source=parseSource(raw)}catch(e){toast(e.message);return}
+const v={id:uid(),title:title||'Mengambil judul...',folder,source:source.url,embed:source.embed,thumb:null,created:Date.now(),favorite:false,lastPlayed:0,blob:null,mime:null,subtitleVtt:null};
+$('saveVideoBtn').disabled=true;$('saveVideoBtn').innerHTML='<span class="spinner"></span> Menyimpan...';
+try{
+ setProgress(5,'Mengambil judul dan thumbnail otomatis...');const meta=await fetchAutoMetadata(source.url);if(!title&&meta.title)v.title=meta.title;else if(!title){const u=new URL(source.url);const yt=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);const tt=u.pathname.match(/\/player\/v1\/(\d+)/);v.title=yt?'YouTube video '+yt[1]:tt?'TikTok video '+tt[1]:'Video '+u.hostname;}if(source.thumb)v.thumb=source.thumb;if(meta.thumb)v.thumb=meta.thumb;if(thumbRaw){const turl=safeURL(thumbRaw);if(turl){try{const b=await fetchBlob(turl);v.thumb=await blobToDataURL(b)}catch{v.thumb=turl}}}
+ if($('saveOffline').checked&&!source.embed){setProgress(12,'Mengambil file video...');let b=await fetchBlob(source.url);setProgress(78,'Menyimpan ke penyimpanan aplikasi...');if($('compression').value==='low'){try{setProgress(25,'Mengompresi video secara seimbang...');b=await compressBalanced(b,p=>setProgress(25+parseInt(p)*.65,'Mengompresi video '+p));}catch(err){toast('Kompresi tidak tersedia: '+err.message+' Video asli tetap disimpan.')}}v.blob=b;v.mime=b.type||'video/mp4';if(!v.thumb){setProgress(92,'Membuat thumbnail...');v.thumb=await makeThumbnail(b)}}
+ else if($('saveOffline').checked&&source.embed){toast('Embed tidak dapat diunduh offline. Link disimpan untuk pemutaran online.')}
+ const subFile=$('vSubtitle').files[0];if(subFile){let st=await subFile.text();v.subtitleVtt=subFile.name.toLowerCase().endsWith('.srt')?'WEBVTT\n\n'+parseSrt(st):st.replace(/^\\uFEFF/,'')}await put(v);await reload();modal('addModal',false);toast(v.blob?'Video berhasil disimpan offline!':'Video berhasil ditambahkan!');
+}catch(e){toast('Gagal menyimpan: '+e.message+' Coba gunakan URL file langsung yang mengizinkan CORS.')}
+finally{$('saveVideoBtn').disabled=false;$('saveVideoBtn').textContent='Simpan video';$('addProgress').style.display='none'}
+};
+function blobToDataURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
+function dataURLBlob(data){const [head,b64]=data.split(',');const mime=head.match(/:(.*?);/)[1];const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mime})}
+function advanceQueue(id){
+ if(!queue.length)return;
+ const i=queue.indexOf(id);
+ if(i>=0&&i<queue.length-1){queueIndex=i+1;persistQueue();play(queue[queueIndex]);return}
+ // Habis antrean: berhenti, tidak mengulang otomatis.
+ queueIndex=queue.length;persistQueue();stopPlayback();modal('playerModal',false);toast('Antrean selesai.');
+}
+async function play(id){const v=videos.find(x=>x.id===id);if(!v)return;currentVideo=v;if(!queue.length){queue=[...videos].sort((a,b)=>b.created-a.created).map(x=>x.id);queueIndex=queue.indexOf(v.id);persistQueue();renderPlaylists()}else if(!queue.includes(v.id)){queue.push(v.id);queueIndex=queue.length-1;persistQueue();renderPlaylists()}else{queueIndex=queue.indexOf(v.id);persistQueue()}v.lastPlayed=Date.now();await put(v);await reload();$('playerTitle').textContent=v.title;$('playerDescription').textContent=v.blob?'Video tersimpan di perangkat ini — dapat diputar offline.':'Pemutaran dari tautan online — koneksi internet diperlukan. VIDBOX meminta subtitle Indonesia jika tersedia; terjemahan otomatis tetap bergantung pada dukungan YouTube/TikTok dan ketersediaan subtitle sumber.';const stage=$('playerStage');stage.innerHTML='';if(v.blob){const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.src=URL.createObjectURL(v.blob);stage.append(video);if(v.subtitleVtt){const track=document.createElement('track');track.kind='subtitles';track.label='Subtitle';track.srclang='id';track.default=true;track.src=URL.createObjectURL(new Blob([v.subtitleVtt],{type:'text/vtt'}));video.append(track)}video.onended=()=>advanceQueue(v.id);video.play().catch(()=>{})}else if(v.embed){const frame=document.createElement('iframe');frame.src=v.source;frame.title=v.title||'Video player';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.width='100%';frame.style.aspectRatio='16/9';frame.style.border='0';stage.append(frame)}else{const video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=v.source;stage.append(video);if(v.subtitleVtt){const track=document.createElement('track');track.kind='subtitles';track.label='Subtitle';track.srclang='id';track.default=true;track.src=URL.createObjectURL(new Blob([v.subtitleVtt],{type:'text/vtt'}));video.append(track)}video.onended=()=>advanceQueue(v.id);video.play().catch(()=>{})}
+const actions=$('playerActions');actions.innerHTML='';
+const plbtn=document.createElement('button');plbtn.className='btn';plbtn.textContent='＋ Playlist';plbtn.onclick=()=>{if(!playlists.length){const n=prompt('Nama playlist baru:');if(!n)return;playlists.push({id:uid(),name:n,ids:[]})}const choices=playlists.map((p,i)=>(i+1)+'. '+p.name).join('\n');const n=Number(prompt('Pilih nomor playlist:\n'+choices));if(n>0&&playlists[n-1]){const pl=playlists[n-1];if(!pl.ids.includes(v.id))pl.ids.push(v.id);savePlaylists();renderPlaylists();toast('Video ditambahkan ke '+pl.name)}};actions.append(plbtn);if(!v.blob){const openSource=document.createElement('button');openSource.className='btn';openSource.textContent='↗ Buka sumber asli';openSource.onclick=()=>window.open(v.source,'_blank','noopener');actions.append(openSource)}const fav=document.createElement('button');fav.className='btn';fav.textContent=v.favorite?'♥ Hapus favorit':'♡ Favorit';fav.onclick=async()=>{v.favorite=!v.favorite;await put(v);$('playerActions').innerHTML='';await reload();play(v.id)};actions.append(fav);
+if(v.blob){const exp=document.createElement('button');exp.className='btn primary';exp.textContent='⇩ Export video';exp.onclick=()=>downloadBlob(v.blob,filename(v.title,extFor(v.mime)));actions.append(exp)}
+const delb=document.createElement('button');delb.className='btn danger';delb.textContent='Hapus dari koleksi';delb.onclick=async()=>{if(confirm('Hapus video ini dari VIDBOX?')){await del(v.id);modal('playerModal',false);await reload();toast('Video dihapus')}};actions.append(delb);modal('playerModal')}
+function extFor(m='video/mp4'){return m.includes('webm')?'webm':m.includes('quicktime')?'mov':m.includes('ogg')?'ogv':'mp4'}
+function filename(s,e){return (s||'video').replace(/[\\/:*?"<>|]+/g,'_').slice(0,80)+'.'+e}
+function downloadBlob(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+async function reload(){videos=await all();render();storageInfo()}
+async function storageInfo(){try{let bytes=videos.reduce((n,v)=>n+(v.blob?.size||0),0);$('storageInfo').textContent=videos.length+' video · '+formatBytes(bytes)+' file video offline · '+folderNames().length+' folder · '+playlists.length+' playlist. Data tersimpan di IndexedDB browser ini.';if(navigator.storage?.estimate){const e=await navigator.storage.estimate();$('storageInfo').textContent+=' Perkiraan penggunaan: '+formatBytes(e.usage||0)+' dari '+formatBytes(e.quota||0)+'.'}}catch{$('storageInfo').textContent='Informasi penyimpanan tidak tersedia.'}}
+function formatBytes(n){if(!n)return'0 B';const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(1)+' '+u[i]}
+$('exportBtn').onclick=async()=>{try{const password=$('backupPassword').value;if(password.length<8)throw Error('Password backup minimal 8 karakter.');const data=[];for(const v of videos){const x={...v};if(v.blob)x.blobData=await blobToDataURL(v.blob);delete x.blob;data.push(x)}const pack={format:'VIDBOX_BACKUP',version:2,created:new Date().toISOString(),videos:data,playlists,queue};const encrypted=await encryptBackup(JSON.stringify(pack),password);const blob=new Blob([JSON.stringify(encrypted)],{type:'application/json'});downloadBlob(blob,'vidbox-encrypted-backup-'+new Date().toISOString().slice(0,10)+'.vbox');toast('Backup terenkripsi berhasil dibuat.')}catch(e){toast('Export gagal: '+e.message)}};
+$('importBtn').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{let pack=JSON.parse(await file.text());if(pack.format==='VIDBOX_ENCRYPTED'){const pw=$('restorePassword').value;if(!pw)throw Error('Masukkan password backup.');pack=JSON.parse(await decryptBackup(pack,pw))}if(pack.format!=='VIDBOX_BACKUP'||!Array.isArray(pack.videos))throw Error('File bukan backup VIDBOX yang valid atau password salah.');let count=0;for(const x of pack.videos){const v={...x};if(v.blobData){v.blob=dataURLBlob(v.blobData);delete v.blobData}if(!v.id)v.id=uid();await put(v);count++}if(Array.isArray(pack.playlists)){playlists=pack.playlists;savePlaylists()}if(Array.isArray(pack.queue)){queue=pack.queue;persistQueue()}await reload();toast(count+' video berhasil diimpor.')}catch(err){toast('Import gagal: '+err.message)}e.target.value=''};
+$('newPlaylist').onclick=()=>{const name=prompt('Nama playlist:');if(name?.trim()){playlists.push({id:uid(),name:name.trim(),ids:[]});savePlaylists();renderPlaylists();toast('Playlist dibuat')}};$('showQueue').onclick=()=>{renderPlaylists();$('queueList').scrollIntoView({behavior:'smooth'})};$('clearQueue').onclick=()=>{queue=[];queueIndex=0;persistQueue();renderPlaylists()};$('newFolder').onclick=()=>{const name=prompt('Nama folder baru:');if(name?.trim()){activeFolder=name.trim();renderFolders();toast('Folder siap. Pilih folder ini saat menambahkan video.')}};
+$('soundToggle').onchange=e=>{sound=e.target.checked;toast(sound?'Suara klik aktif':'Suara klik nonaktif')};
+$('clearBtn').onclick=async()=>{if(confirm('Yakin ingin menghapus SEMUA video dan data VIDBOX di browser ini? Pastikan sudah export backup.')){await new Promise((res,rej)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).clear();r.onsuccess=res;r.onerror=rej});await reload();toast('Semua data VIDBOX dihapus.')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
+
+async function hashPin(pin){const data=new TextEncoder().encode('VIDBOX:'+pin);const hash=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('pinSetup').onclick=async()=>{const pin=prompt('Buat PIN 4–12 angka:');if(!pin)return;if(!/^\d{4,12}$/.test(pin)){toast('PIN harus 4–12 angka.');return}const confirmPin=prompt('Ulangi PIN:');if(pin!==confirmPin){toast('PIN tidak cocok.');return}localStorage.setItem('vidbox_pin_hash',await hashPin(pin));toast('PIN berhasil diatur. Simpan PIN baik-baik.')};
+$('lockNow').onclick=()=>{if(!localStorage.getItem('vidbox_pin_hash')){toast('Atur PIN terlebih dahulu.');return}$('lockScreen').style.display='flex';$('unlockPin').value='';$('unlockError').textContent=''};
+$('unlockBtn').onclick=async()=>{const saved=localStorage.getItem('vidbox_pin_hash');if(saved&&await hashPin($('unlockPin').value)===saved){$('lockScreen').style.display='none';$('unlockError').textContent=''}else{$('unlockError').textContent='PIN salah. Coba lagi.';$('unlockPin').value=''}};
+$('unlockPin').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click()});
+
+(async()=>{try{db=await openDB();await reload()}catch(e){toast('Browser tidak mendukung penyimpanan lokal yang dibutuhkan.')}})();
+if(localStorage.getItem('vidbox_pin_hash'))$('lockScreen').style.display='flex';
+})();
+</script>
+</body></html>
